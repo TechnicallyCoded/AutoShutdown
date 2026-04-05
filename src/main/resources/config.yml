@@ -1,0 +1,6 @@
+max-inactive-minutes: 60
+console-command-prefixes:
+  - git
+  - hemnu
+  - hypingmenu
+  - plugman

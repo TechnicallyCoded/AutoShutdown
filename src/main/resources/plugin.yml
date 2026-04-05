@@ -1,0 +1,7 @@
+name: AutoShutdown
+version: '$version'
+
+main: com.tcoded.autoshutdown.AutoShutdown
+api-version: '1.21.4'
+load: POSTWORLD
+folia-supported: true
