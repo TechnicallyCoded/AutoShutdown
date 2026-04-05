@@ -15,6 +15,7 @@ import org.bukkit.plugin.java.JavaPlugin;
 
 public final class AutoShutdown extends JavaPlugin implements Listener {
     private static final long DEFAULT_INACTIVE_MINUTES = 60L;
+    private static final String DEV_SYSTEM_PROPERTY = "isdev";
     private static final List<String> DEFAULT_CONSOLE_COMMAND_PREFIXES = List.of(
         "git",
         "hemnu",
@@ -31,6 +32,9 @@ public final class AutoShutdown extends JavaPlugin implements Listener {
     public void onEnable() {
         saveDefaultConfig();
         loadSettings();
+
+        // Require system prop
+        if (!isDevModeEnabled()) return;
 
         this.lastActivityTime.set(System.currentTimeMillis());
         getServer().getPluginManager().registerEvents(this, this);
@@ -112,6 +116,10 @@ public final class AutoShutdown extends JavaPlugin implements Listener {
 
     private void markActivity() {
         this.lastActivityTime.set(System.currentTimeMillis());
+    }
+
+    private boolean isDevModeEnabled() {
+        return "true".equalsIgnoreCase(System.getProperty(DEV_SYSTEM_PROPERTY));
     }
 
     private boolean hasHeadRotation(Location from, Location to) {
